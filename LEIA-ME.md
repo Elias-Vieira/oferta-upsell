@@ -11,7 +11,7 @@ Upsell por R$ 49,99. Esta página é independente e não depende da página de d
 
 ## Widget da Hotmart
 
-A página usa o widget Sales Funnel da Hotmart nos pontos de oferta. O script do checkout é carregado diretamente de `checkout.hotmart.com`; configure a oferta e o funil correspondentes na Hotmart antes de publicar.
+A página usa uma única instância do widget Sales Funnel da Hotmart no topo. Os botões de oferta mais abaixo levam de volta a esse widget. O script do checkout é carregado diretamente de `checkout.hotmart.com`; configure a oferta e o funil correspondentes na Hotmart antes de publicar.
 
 ## Como hospedar no GitHub e no Cloudflare Pages
 

@@ -163,6 +163,16 @@
     width:100%;color:var(--faint);font-size:.9rem;font-weight:800;line-height:1.35;
   }
   .cta-block{margin-top:24px;max-width:580px}
+  .funnel-scroll-button{
+    display:block;width:100%;padding:16px 20px;
+    border:0;border-radius:15px;
+    background:linear-gradient(180deg,#35d96f,var(--green-dark));
+    color:#fff;font-family:"Archivo",sans-serif;font-size:1rem;font-weight:900;
+    line-height:1.25;box-shadow:0 14px 30px rgba(20,148,71,.28);
+    cursor:pointer;
+  }
+  .funnel-scroll-button:hover{filter:brightness(1.08)}
+  .funnel-scroll-button:focus-visible{outline:3px solid var(--amber-light);outline-offset:3px}
   .countdown{
     display:inline-flex;align-items:center;gap:9px;
     margin-top:12px;padding:10px 15px;border-radius:13px;
@@ -795,7 +805,9 @@
           <span>Pagamento único</span>
         </p>
         <span class="only">Saiu desta página, a oferta acaba</span>
-        <div class="hotmart-sales-funnel" id="hotmart-sales-funnel-price"></div>
+        <button class="funnel-scroll-button" type="button" aria-controls="hotmart-sales-funnel-hero">
+          QUERO TOCAR E CANTAR
+        </button>
       </div>
     </div>
   </div>
@@ -857,7 +869,9 @@
         <span class="from">De <s>R$ 149,00</s> por</span>
         <span class="to">R$ 49,99</span>
       </div>
-      <div class="hotmart-sales-funnel" id="hotmart-sales-funnel-final"></div>
+      <button class="funnel-scroll-button" type="button" aria-controls="hotmart-sales-funnel-hero">
+        SIM! QUERO TOCAR E CANTAR!
+      </button>
       <ul class="hero-seals final-seals" aria-label="Vantagens da oferta">
         <li>1 clique</li>
         <li>Acesso imediato</li>
@@ -919,9 +933,13 @@
 
   var stickyCta = document.getElementById('stickyCta');
   var mainFunnel = document.getElementById('hotmart-sales-funnel-hero');
-  stickyCta.querySelector('button').addEventListener('click', function(){
+  function scrollToMainFunnel(){
     mainFunnel.scrollIntoView({block:'start'});
+  }
+  document.querySelectorAll('.funnel-scroll-button').forEach(function(button){
+    button.addEventListener('click', scrollToMainFunnel);
   });
+  stickyCta.querySelector('button').addEventListener('click', scrollToMainFunnel);
 
   function updateStickyCta(entry){
     stickyCta.classList.toggle('show', !entry.isIntersecting && entry.boundingClientRect.bottom <= 0);
@@ -940,13 +958,7 @@
 </script>
 <script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js"></script>
 <script>
-  [
-    '#hotmart-sales-funnel-hero',
-    '#hotmart-sales-funnel-price',
-    '#hotmart-sales-funnel-final'
-  ].forEach(function(selector){
-    checkoutElements.init('salesFunnel').mount(selector);
-  });
+  checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel-hero');
 </script>
 </body>
 </html>
