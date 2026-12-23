@@ -9,9 +9,9 @@
 
 Upsell por R$ 49,99. Esta página é independente e não depende da página de downsell para abrir.
 
-## Ligando a recusa ao downsell
+## Widget da Hotmart
 
-Os links de recusa estão com o marcador `COLE_AQUI_O_LINK_DA_PAGINA_DE_DOWNSELL`. Depois de publicar a página de downsell em endereço próprio, abra o `index.html`, procure esse marcador e troque pelo endereço real da página de downsell. São 3 links de recusa com o mesmo marcador.
+A página usa o widget Sales Funnel da Hotmart nos pontos de oferta. O script do checkout é carregado diretamente de `checkout.hotmart.com`; configure a oferta e o funil correspondentes na Hotmart antes de publicar.
 
 ## Como hospedar no GitHub e no Cloudflare Pages
 
@@ -25,4 +25,4 @@ Os links de recusa estão com o marcador `COLE_AQUI_O_LINK_DA_PAGINA_DE_DOWNSELL
 
 ## Antes de mandar tráfego
 
-O botão de aceitar ainda abre a janelinha explicativa, porque o checkout real de 1 clique da plataforma ainda não foi ligado. Valor riscado, garantia e condições de acesso continuam marcados na página como exemplos a confirmar. Ligue o link real de aceitar da plataforma e o endereço real do downsell nos links de recusa antes de vender com esta página.
+Confirme na Hotmart que o funil exibido pelo widget corresponde à oferta desta página. Valor riscado, garantia e condições de acesso continuam marcados na página como exemplos a confirmar.
